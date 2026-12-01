@@ -1,0 +1,16 @@
+name: Test dashboard
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest -v
+      - run: |
+          python3 traffic.py --demo --output "$RUNNER_TEMP/demo"
+          diff assets/dashboard.svg "$RUNNER_TEMP/demo/dashboard.svg"

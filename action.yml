@@ -1,0 +1,20 @@
+name: UniqueOSS Traffic Dashboard
+description: Archive GitHub traffic and generate a README-ready SVG dashboard
+branding:
+  icon: bar-chart-2
+  color: blue
+inputs:
+  traffic-token:
+    description: Fine-grained token with Administration read access to the caller repository
+    required: true
+  output:
+    description: Directory in the caller checkout for history.json and dashboard.svg
+    default: traffic
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        TRAFFIC_TOKEN: ${{ inputs.traffic-token }}
+        TRAFFIC_OUTPUT: ${{ inputs.output }}
+      run: python3 "$GITHUB_ACTION_PATH/traffic.py" --output "$TRAFFIC_OUTPUT"
